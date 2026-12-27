@@ -1,6 +1,6 @@
 import socket 
 HOST = '127.0.0.1'
-PORT = 5000
+PORT = 5001
 client = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
 client.connect((HOST,PORT))
 print("Sunucuya bağlanıldı.")
@@ -11,9 +11,9 @@ print("Sunucu:", istek1)
 sayi1 = input("> ")
 client.sendall(sayi1.encode('utf-8'))
 istek2 = client.recv(1024).decode('utf-8')
-print("Sunucu:", istek1)
+print("Sunucu:", istek2)
 sayi2 = input("> ")
-client.sendall(sayi1.encode('utf-8'))
+client.sendall(sayi2.encode('utf-8'))
 sonuc = client.recv(1024).decode('utf-8')
 print("Sunucu:", sonuc)
 client.close()
